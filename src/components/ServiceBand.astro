@@ -1,0 +1,52 @@
+---
+// Blue strip echoing the pressure-washing business card.
+const items = ['Vinyl siding', 'Brick', 'Driveways', 'Walkways', 'Patios', 'Renovations'];
+---
+
+<div class="band">
+  <ul class="container band-list" aria-label="Services at a glance">
+    {items.map((item) => <li>{item}</li>)}
+  </ul>
+</div>
+
+<style>
+  .band {
+    position: relative;
+    /* deep enough for white text at AA contrast (4.5:1+) */
+    background: linear-gradient(180deg, var(--azure) 0%, #1a66c6 100%);
+    border-block: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .band-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem 0;
+    margin-block: 0;
+    padding-block: 1rem;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 1.85rem);
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+
+  .band-list li {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .band-list li + li::before {
+    content: '';
+    flex: none;
+    width: 0.38rem;
+    height: 0.38rem;
+    margin: 0 1.05rem;
+    border-radius: 2px;
+    background: var(--gold);
+    transform: rotate(45deg) translateY(-0.06em);
+  }
+</style>

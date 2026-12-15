@@ -1,0 +1,178 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+import { href, telHref, textOwnerHref } from '../lib/site';
+---
+
+<section class="section call" id="call" aria-labelledby="call-title">
+  <div class="container">
+    <div class="call-card">
+      <p class="eyebrow">Get a quote</p>
+      <h2 id="call-title">Talk to {business.owner}</h2>
+      <a class="call-number" href={telHref}>
+        <span class="grad-text">{business.phone.display}</span>
+      </a>
+      <p class="lede call-sub">
+        Tell us what needs cleaning or fixing and where you are. We’ll take it from there.
+      </p>
+
+      <div class="call-actions">
+        <a class="btn btn-call btn-lg" href={telHref}>
+          <Icon name="phone" />
+          Call now
+        </a>
+        <a class="btn btn-ghost btn-lg" href={textOwnerHref}>
+          <Icon name="message" />
+          Send a text
+        </a>
+        <a class="btn btn-ghost btn-lg" href={href('cola-home-renovation.vcf')}>
+          <Icon name="user-plus" />
+          Save contact
+        </a>
+      </div>
+
+      <ul class="call-facts">
+        <li>
+          <Icon name="map-pin" />
+          <span><span class="fact-label">Service area</span>{business.serviceArea}</span>
+        </li>
+        {
+          business.hours && (
+            <li>
+              <Icon name="clock" />
+              <span>
+                <span class="fact-label">Hours</span>
+                {business.hours}
+              </span>
+            </li>
+          )
+        }
+        <li>
+          <Icon name="mail" />
+          <span>
+            <span class="fact-label">Prefer email?</span>
+            <a href={`mailto:${business.email}`}>{business.email}</a>
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .call-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 8px);
+    background: var(--card);
+    text-align: center;
+  }
+
+  .call-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(40rem 22rem at 50% -10%, rgba(123, 92, 240, 0.32), transparent 70%),
+      radial-gradient(30rem 18rem at 0% 110%, rgba(255, 122, 46, 0.2), transparent 70%),
+      radial-gradient(30rem 18rem at 100% 110%, rgba(74, 163, 245, 0.2), transparent 70%);
+  }
+
+  .call-card::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--sunset);
+  }
+
+  .call-card .eyebrow {
+    justify-content: center;
+  }
+
+  .call-number {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: var(--font-display);
+    font-size: clamp(3.4rem, 13vw, 8.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .call-number:hover .grad-text {
+    filter: brightness(1.12);
+  }
+
+  .call-sub {
+    max-width: 34rem;
+    margin: 0.75rem auto 0;
+  }
+
+  .call-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 2.25rem;
+  }
+
+  .call-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2.5rem;
+    margin: 2.75rem 0 0;
+    padding: 1.75rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+    text-align: left;
+  }
+
+  .call-facts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    color: var(--text-soft);
+  }
+
+  .call-facts :global(.icon) {
+    margin-top: 0.15rem;
+    color: var(--sky);
+  }
+
+  .call-facts li > span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+  }
+
+  .fact-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .call-facts a {
+    color: var(--text-soft);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 560px) {
+    .call-actions .btn {
+      width: 100%;
+    }
+
+    .call-facts {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

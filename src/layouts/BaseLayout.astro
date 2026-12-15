@@ -1,0 +1,115 @@
+---
+import '@fontsource/bebas-neue/latin-400.css';
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '../styles/global.css';
+
+import bebasWoff2 from '@fontsource/bebas-neue/files/bebas-neue-latin-400-normal.woff2?url';
+import barlowWoff2 from '@fontsource/barlow/files/barlow-latin-400-normal.woff2?url';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CallBar from '../components/CallBar.astro';
+import { business } from '../data/business';
+import { pressureWashing } from '../data/services';
+import { absoluteUrl, href } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Show the section links in the header (home page only). */
+  showNav?: boolean;
+  /** Keep search engines away (404 page). */
+  noindex?: boolean;
+}
+
+const {
+  title = `${business.name} · Pressure Washing & Home Renovation in ${business.city}, ${business.state}`,
+  description = `Pressure washing and home renovation in ${business.serviceArea}. Vinyl siding, brick, driveways, walkways and patios. Call ${business.owner} at ${business.phone.display}.`,
+  showNav = false,
+  noindex = false,
+} = Astro.props;
+
+const homeUrl = absoluteUrl(Astro.site);
+const canonical = new URL(Astro.url.pathname, homeUrl).href;
+const shareImage = absoluteUrl(Astro.site, 'share.jpg');
+
+// Business details for search engines (Google can show the phone number with the result).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: business.legalName,
+  alternateName: business.name,
+  url: homeUrl,
+  telephone: business.phone.e164,
+  email: business.email,
+  logo: absoluteUrl(Astro.site, 'icon-512.png'),
+  image: shareImage,
+  areaServed: business.serviceArea,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: business.city,
+    addressRegion: business.state,
+    addressCountry: 'US',
+  },
+  makesOffer: pressureWashing.map((s) => ({
+    '@type': 'Offer',
+    itemOffered: { '@type': 'Service', name: `Pressure washing: ${s.name}` },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#07070b" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Link preview when the site is texted, posted or emailed -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:title" content={`${business.name} · ${business.city}, ${business.state}`} />
+    <meta
+      property="og:description"
+      content={`Pressure washing & home renovation. Call ${business.owner}: ${business.phone.display}`}
+    />
+    <meta property="og:url" content={homeUrl} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${business.name} logo and phone number ${business.phone.display}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href={href('favicon-32.png')} />
+    <link rel="apple-touch-icon" href={href('apple-touch-icon.png')} />
+
+    <link rel="preload" href={bebasWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={barlowWoff2} as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header showNav={showNav} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CallBar />
+    <script>
+      import '../scripts/share.ts';
+    </script>
+  </body>
+</html>

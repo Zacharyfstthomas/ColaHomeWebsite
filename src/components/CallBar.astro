@@ -1,0 +1,94 @@
+---
+// Phone-only bar pinned to the bottom of the screen: one tap to call, one tap to share.
+// It slides in once the hero's call button has scrolled out of view.
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+import { absoluteUrl, href, shareMessage, telHref } from '../lib/site';
+
+const siteUrl = absoluteUrl(Astro.site);
+---
+
+<div class="callbar" data-callbar>
+  <a class="btn btn-call callbar-call" href={telHref}>
+    <Icon name="phone" />
+    <span>Call <span class="callbar-owner">{business.owner} · </span>{business.phone.display}</span>
+  </a>
+  <a
+    class="callbar-share"
+    href={`${href()}#share`}
+    data-share-button
+    data-share-url={siteUrl}
+    data-share-text={shareMessage(siteUrl)}
+    aria-label="Share this website"
+  >
+    <Icon name="share" size="1.35rem" />
+  </a>
+</div>
+
+<style>
+  .callbar {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .callbar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 45;
+      display: flex;
+      gap: 0.6rem;
+      padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: saturate(150%) blur(14px);
+      -webkit-backdrop-filter: saturate(150%) blur(14px);
+      border-top: 1px solid var(--line);
+      transition: transform 0.3s var(--ease);
+    }
+
+    /* With JS: hidden until the hero's call button scrolls away */
+    :global(.js) .callbar:not(.is-shown) {
+      transform: translateY(110%);
+    }
+  }
+
+  .callbar-call {
+    flex: 1;
+    min-width: 0;
+    min-height: 3.25rem;
+    font-size: 1.05rem;
+    --btn-pad-x: 1rem;
+  }
+
+  .callbar-share {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+  }
+
+  @media (max-width: 440px) {
+    .callbar-owner {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Show the bar once the hero's call button is off-screen.
+  const bar = document.querySelector<HTMLElement>('[data-callbar]');
+  const heroCall = document.querySelector('[data-hero-call]');
+  if (bar) {
+    if (heroCall && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        bar.classList.toggle('is-shown', !entry!.isIntersecting && entry!.boundingClientRect.top < 0);
+      }).observe(heroCall);
+    } else {
+      bar.classList.add('is-shown');
+    }
+  }
+</script>

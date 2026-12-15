@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import Slideshow from './Slideshow.astro';
+import { business } from '../data/business';
+import { telHref } from '../lib/site';
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Recent work</p>
+      <h2 id="work-title">See the difference</h2>
+      <p class="lede">
+        Before-and-afters from jobs around {business.city}. The slideshow plays on its own. Swipe or use the arrows
+        to look around.
+      </p>
+    </header>
+
+    <Slideshow />
+
+    <p class="work-cta">
+      Like what you see?
+      <a class="text-link" href={telHref}>Call {business.phone.display} <Icon name="arrow-right" size="1.1em" /></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .work-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    color: var(--text-soft);
+  }
+</style>

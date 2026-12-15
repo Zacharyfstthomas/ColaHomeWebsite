@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-on-black.jpg';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+import { telHref } from '../lib/site';
+
+const year = new Date().getFullYear();
+const socials = [
+  { label: 'Facebook', url: business.links.facebook },
+  { label: 'Instagram', url: business.links.instagram },
+].filter((s) => s.url);
+---
+
+<footer class="site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <Image src={logo} alt="" width={72} height={72} densities={[1, 2]} />
+      <div>
+        <p class="footer-name">{business.legalName}</p>
+        <p class="footer-tag">Pressure washing &amp; home renovation<br />{business.serviceArea}</p>
+      </div>
+    </div>
+
+    <ul class="footer-contact">
+      <li>
+        <a class="footer-phone" href={telHref}><Icon name="phone" /> {business.phone.display}</a>
+      </li>
+      <li>
+        <a href={`mailto:${business.email}`}><Icon name="mail" /> {business.email}</a>
+      </li>
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.url} rel="noopener" target="_blank">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="container footer-base">
+    <p>© {year} {business.legalName}</p>
+    <a href="#top" class="footer-top">Back to top <Icon name="arrow-up" size="1em" /></a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    border-top: 1px solid var(--line);
+    background: var(--bg-raised);
+    padding-block: 3rem 2rem;
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: -1px 0 auto;
+    height: 3px;
+    background: var(--sunset);
+  }
+
+  .footer-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .footer-brand img {
+    width: 72px;
+    height: 72px;
+    flex: none;
+    mix-blend-mode: lighten;
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-tag {
+    margin-top: 0.35rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--text-soft);
+    text-decoration: none;
+  }
+
+  .footer-contact a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-contact .footer-phone {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--text);
+  }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .footer-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .footer-top:hover {
+    color: var(--text);
+  }
+
+  /* leave room for the phone call bar */
+  @media (max-width: 760px) {
+    .site-footer {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    }
+  }
+</style>

@@ -1,0 +1,240 @@
+---
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+import { pressureWashing, renovationServices } from '../data/services';
+import { telHref } from '../lib/site';
+---
+
+<section class="section services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-title">What we can do for your home</h2>
+      <p class="lede">
+        From a quick driveway wash to the whole outside of the house, plus renovation work. Not sure if it’s
+        something we do? Just call and ask.
+      </p>
+    </header>
+
+    <div class="services-grid">
+      <!-- Styled after the blue pressure-washing business card -->
+      <article class="pw-card" aria-labelledby="pw-title">
+        <header class="pw-band">
+          <Icon name="droplet" size="1.6rem" />
+          <h3 id="pw-title">Pressure washing</h3>
+        </header>
+        <ul class="pw-list">
+          {
+            pressureWashing.map((s) => (
+              <li>
+                <span class="pw-icon">
+                  <Icon name={s.icon} size="1.6rem" strokeWidth={1.8} />
+                </span>
+                <div>
+                  <h4>{s.name}</h4>
+                  <p>{s.blurb}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+
+      <article class="reno-card" aria-labelledby="reno-title">
+        <span class="reno-icon"><Icon name="tools" size="1.7rem" /></span>
+        <h3 id="reno-title">Home renovation</h3>
+        <p class="reno-ask">Ask us about our other renovation services too!</p>
+        <p class="reno-body">
+          Pressure washing is only part of what we do. If there’s a project on your list,
+          call {business.owner} and talk it through. We’ll tell you straight whether it’s a job we can take on.
+        </p>
+        {
+          renovationServices.length > 0 && (
+            <ul class="reno-list">
+              {renovationServices.map((s) => (
+                <li>
+                  <Icon name="check" size="1.1rem" /> {s}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+        <a class="btn btn-call reno-cta" href={telHref}>
+          <Icon name="phone" />
+          Call about a project
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .services {
+    background:
+      radial-gradient(50rem 30rem at 100% 0%, rgba(74, 163, 245, 0.08), transparent 70%),
+      var(--bg-raised);
+    border-block: 1px solid var(--line);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    gap: clamp(1rem, 2.5vw, 1.5rem);
+    align-items: stretch;
+  }
+
+  /* Pressure washing: black band over card blue, like the business card */
+  .pw-card {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--azure);
+    box-shadow: 0 30px 70px -40px rgba(31, 116, 220, 0.75);
+  }
+
+  .pw-band {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.1rem clamp(1.25rem, 3vw, 2rem);
+    background: #050508;
+    color: #fff;
+  }
+
+  .pw-band :global(.icon) {
+    color: var(--sky);
+  }
+
+  .pw-band h3 {
+    font-size: clamp(2rem, 4.4vw, 2.75rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .pw-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem 1.75rem;
+    margin: 0;
+    padding: clamp(1.5rem, 3.5vw, 2.25rem) clamp(1.25rem, 3vw, 2rem) clamp(1.75rem, 4vw, 2.5rem);
+    list-style: none;
+    color: #fff;
+  }
+
+  .pw-list li {
+    display: flex;
+    gap: 0.9rem;
+  }
+
+  .pw-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  }
+
+  .pw-list h4 {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .pw-list p {
+    margin-top: 0.35rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  /* Renovation: dark card with the logo's gradient edge */
+  .reno-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    border-radius: var(--radius);
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      var(--sunset) border-box;
+    border: 2px solid transparent;
+  }
+
+  .reno-icon {
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    height: 3.4rem;
+    border-radius: 16px;
+    background: var(--sunset-warm);
+    color: #0b0b12;
+  }
+
+  .reno-card h3 {
+    font-size: clamp(2rem, 4.4vw, 2.75rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .reno-ask {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--gold);
+  }
+
+  .reno-body {
+    color: var(--text-soft);
+  }
+
+  .reno-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .reno-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  .reno-list :global(.icon) {
+    color: var(--sky);
+  }
+
+  .reno-cta {
+    margin-top: auto;
+  }
+
+  @media (max-width: 960px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .pw-list {
+      grid-template-columns: 1fr;
+    }
+
+    .reno-cta {
+      width: 100%;
+    }
+  }
+</style>

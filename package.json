@@ -1,0 +1,26 @@
+{
+  "name": "cola-home-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "brand-images": "node scripts/make-brand-images.mjs"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/bebas-neue": "^5.3.0",
+    "astro": "^7.4.13",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/qrcode": "^1.5.6",
+    "sharp": "^0.35.5",
+    "typescript": "^6.0.3"
+  }
+}

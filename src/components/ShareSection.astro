@@ -1,0 +1,184 @@
+---
+// "Pass it on": the referral engine. Share sheet, text-a-friend, copy link,
+// and a QR code for showing the site to someone in person.
+import QRCode from 'qrcode';
+import Icon from './Icon.astro';
+import { absoluteUrl, shareMessage, smsHref } from '../lib/site';
+
+const siteUrl = absoluteUrl(Astro.site);
+const message = shareMessage(siteUrl);
+const qrSvg = await QRCode.toString(siteUrl, {
+  type: 'svg',
+  errorCorrectionLevel: 'M',
+  margin: 1,
+  color: { dark: '#07070bff', light: '#ffffffff' },
+});
+const displayUrl = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+
+<section class="section share" id="share" aria-labelledby="share-title">
+  <div class="container share-grid">
+    <div class="share-copy">
+      <p class="eyebrow">Pass it on</p>
+      <h2 id="share-title">Know someone who needs this?</h2>
+      <p class="lede">
+        We grow by word of mouth. If we’ve done good work for you, the best thank-you is sending a friend our way.
+        It only takes a tap.
+      </p>
+
+      <div class="share-actions">
+        <button
+          class="btn btn-call btn-lg"
+          type="button"
+          data-share-button
+          data-share-native
+          data-share-url={siteUrl}
+          data-share-text={message}
+          hidden
+        >
+          <Icon name="share" />
+          Share this website
+        </button>
+        <a class="btn btn-sky btn-lg" href={smsHref(message)}>
+          <Icon name="message" />
+          Text it to a friend
+        </a>
+        <button class="btn btn-ghost btn-lg" type="button" data-copy={siteUrl} hidden>
+          <Icon name="link" />
+          <span data-copy-label>Copy link</span>
+        </button>
+      </div>
+
+      <p class="share-preview">
+        <span class="fact-label">The text reads</span>
+        “{message}”
+      </p>
+    </div>
+
+    <figure class="qr-card">
+      <div class="qr" set:html={qrSvg} />
+      <figcaption>
+        <strong>Showing someone in person?</strong>
+        Have them point their phone camera here.
+        <span class="qr-url">{displayUrl}</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .share {
+    background:
+      radial-gradient(45rem 28rem at 0% 0%, rgba(230, 72, 154, 0.1), transparent 70%),
+      var(--bg-raised);
+    border-top: 1px solid var(--line);
+  }
+
+  .share-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+
+  .share-copy .lede {
+    margin-top: 1rem;
+    max-width: 36rem;
+  }
+
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 2rem;
+  }
+
+  .share-actions :global(.is-copied) {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .share-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    max-width: 36rem;
+    margin-top: 1.75rem;
+    padding: 1rem 1.15rem;
+    border-left: 3px solid var(--sky);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: rgba(255, 255, 255, 0.03);
+    font-size: 0.98rem;
+    color: var(--text-soft);
+    overflow-wrap: anywhere;
+  }
+
+  .fact-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .qr-card {
+    justify-self: center;
+    width: min(100%, 20rem);
+    margin: 0;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      var(--sunset) border-box;
+    border: 2px solid transparent;
+    text-align: center;
+  }
+
+  .qr {
+    padding: 0.6rem;
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+
+  .qr :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+
+  .qr-card figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--text-soft);
+  }
+
+  .qr-card strong {
+    color: var(--text);
+  }
+
+  .qr-url {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 860px) {
+    .share-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .share-actions .btn {
+      width: 100%;
+    }
+
+    .qr-card {
+      width: min(100%, 16rem);
+    }
+  }
+</style>

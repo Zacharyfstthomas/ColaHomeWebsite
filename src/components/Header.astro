@@ -1,0 +1,207 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-on-black.jpg';
+import Icon from './Icon.astro';
+import { business } from '../data/business';
+import { testimonials } from '../data/testimonials';
+import { href, telHref } from '../lib/site';
+
+interface Props {
+  showNav?: boolean;
+}
+
+const { showNav = false } = Astro.props;
+
+const nav = [
+  { label: 'Our work', href: '#work' },
+  { label: 'Services', href: '#services' },
+  ...(testimonials.length ? [{ label: 'Reviews', href: '#reviews' }] : []),
+  { label: 'Share', href: '#share' },
+];
+---
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href={href()} aria-label={`${business.name}, home`}>
+      <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} loading="eager" />
+      <span class="brand-text">
+        <span class="brand-name">{business.name}</span>
+        <span class="brand-sub">Pressure washing · Renovation</span>
+      </span>
+    </a>
+
+    {
+      showNav && (
+        <nav class="site-nav" aria-label="Sections">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <a class="btn btn-call header-call" href={telHref}>
+      <Icon name="phone" />
+      <span class="header-call-long">{business.phone.display}</span>
+      <span class="header-call-short">Call</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter: saturate(150%) blur(14px);
+    -webkit-backdrop-filter: saturate(150%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    height: var(--header-h);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand img {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    mix-blend-mode: lighten;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    margin-left: auto;
+  }
+
+  .site-nav ul {
+    display: flex;
+    gap: 1.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    position: relative;
+    padding-block: 0.4rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--sunset);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .site-nav a:hover {
+    color: var(--text);
+  }
+
+  .site-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header-call {
+    margin-left: auto;
+    --btn-pad-y: 0.65rem;
+    --btn-pad-x: 1.1rem;
+    min-height: 2.9rem;
+  }
+
+  .site-nav + .header-call {
+    margin-left: 0.5rem;
+  }
+
+  .header-call-short {
+    display: none;
+  }
+
+  @media (max-width: 940px) {
+    .site-nav {
+      display: none;
+    }
+
+    .site-nav + .header-call {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .header-inner {
+      gap: 0.75rem;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .brand-name {
+      font-size: 1.35rem;
+    }
+
+    .brand-sub {
+      display: none;
+    }
+
+    .header-call-long {
+      display: none;
+    }
+
+    .header-call-short {
+      display: inline;
+    }
+  }
+</style>
