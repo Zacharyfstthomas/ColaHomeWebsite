@@ -1,0 +1,776 @@
+{
+  "name": "COLA Home Renovation",
+  "liveUrl": "https://zacharyfstthomas.github.io/ColaHomeWebsite/",
+  "files": {
+    "business": {
+      "path": "src/data/business.json",
+      "label": "Business info"
+    },
+    "home": {
+      "path": "src/data/home.json",
+      "label": "Home page"
+    },
+    "theme": {
+      "path": "src/data/theme.json",
+      "label": "Colors"
+    }
+  },
+  "pages": [
+    {
+      "path": "/",
+      "label": "Home page"
+    }
+  ],
+  "images": {
+    "root": "src/assets",
+    "dirs": [
+      "jobs",
+      "uploads"
+    ],
+    "uploadDir": "uploads",
+    "maxSize": 2400
+  },
+  "hooks": {
+    "brand-images": {
+      "label": "Updating the icons and link preview picture",
+      "run": "npm run brand-images",
+      "when": [
+        "src/data/business.json",
+        "src/assets/brand/logo.png"
+      ],
+      "outputs": [
+        "src/assets/brand/logo-on-black.jpg",
+        "public/favicon-32.png",
+        "public/apple-touch-icon.png",
+        "public/icon-512.png",
+        "public/share.jpg",
+        "public/contact-photo.jpg"
+      ]
+    }
+  },
+  "check": "npm run build",
+  "panels": [
+    {
+      "id": "business",
+      "label": "Business info",
+      "description": "Name, phone number, email, service area",
+      "file": "business",
+      "fields": [
+        {
+          "key": "name",
+          "label": "Business name",
+          "type": "text"
+        },
+        {
+          "key": "legalName",
+          "label": "Legal name",
+          "type": "text",
+          "help": "Shown small in the footer."
+        },
+        {
+          "key": "owner",
+          "label": "Owner’s first name",
+          "type": "text",
+          "help": "Used in lines like “Talk to Matthew”."
+        },
+        {
+          "key": "phone",
+          "label": "Phone number",
+          "type": "phone",
+          "help": "Every Call and Text button on the site uses this number."
+        },
+        {
+          "key": "email",
+          "label": "Email",
+          "type": "email"
+        },
+        {
+          "key": "serviceArea",
+          "label": "Service area",
+          "type": "text",
+          "help": "Also printed on the link-preview picture."
+        },
+        {
+          "key": "city",
+          "label": "City",
+          "type": "text"
+        },
+        {
+          "key": "state",
+          "label": "State",
+          "type": "text"
+        },
+        {
+          "key": "hours",
+          "label": "Hours",
+          "type": "text",
+          "placeholder": "e.g. Mon–Sat, 8am–6pm",
+          "help": "Leave empty to hide the Hours line."
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "label": "Logo",
+      "description": "The logo picture, browser icon and link preview",
+      "file": "business",
+      "fields": [
+        {
+          "key": "",
+          "type": "imageFile",
+          "label": "Logo",
+          "path": "src/assets/brand/logo.png",
+          "format": "png",
+          "maxSize": 2000,
+          "hook": "brand-images",
+          "help": "A square PNG with a transparent background works best. The browser-tab icon and the link-preview picture are remade from it automatically."
+        }
+      ]
+    },
+    {
+      "id": "links",
+      "label": "Online profiles",
+      "description": "Google reviews, Facebook, Instagram",
+      "file": "business",
+      "base": "links",
+      "fields": [
+        {
+          "key": "googleReviews",
+          "label": "Google reviews page",
+          "type": "url",
+          "help": "Adds a “Read more reviews on Google” link under the reviews. Leave empty to hide it."
+        },
+        {
+          "key": "facebook",
+          "label": "Facebook page",
+          "type": "url",
+          "help": "Leave empty to hide the Facebook link in the footer."
+        },
+        {
+          "key": "instagram",
+          "label": "Instagram page",
+          "type": "url",
+          "help": "Leave empty to hide the Instagram link in the footer."
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "label": "Page layout",
+      "description": "Order of the sections, show or hide them",
+      "page": "/",
+      "file": "home",
+      "fields": [
+        {
+          "key": "sections",
+          "label": "Sections",
+          "type": "sections",
+          "labels": {
+            "hero": "Top banner",
+            "band": "Services strip",
+            "work": "Job photos",
+            "services": "Services",
+            "reviews": "Reviews",
+            "call": "Call section",
+            "share": "Share section"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "label": "Top banner",
+      "description": "The big headline at the top",
+      "page": "/",
+      "file": "home",
+      "base": "hero",
+      "fields": [
+        {
+          "key": "pill",
+          "label": "Small line above the headline",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "label": "Headline",
+          "type": "text"
+        },
+        {
+          "key": "highlight",
+          "label": "Headline highlight",
+          "type": "text",
+          "help": "The brush-stroke words after the headline."
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "long"
+        },
+        {
+          "key": "secondaryButton",
+          "label": "Second button",
+          "type": "text"
+        },
+        {
+          "key": "note",
+          "label": "Note under the buttons",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "band",
+      "label": "Services strip",
+      "description": "The scrolling list of services",
+      "page": "/",
+      "file": "home",
+      "base": "band",
+      "fields": [
+        {
+          "key": "items",
+          "label": "Services",
+          "type": "list",
+          "of": "text",
+          "itemNoun": "Service",
+          "addLabel": "Add a service",
+          "newItem": "New service"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "label": "Job photos",
+      "description": "The slideshow of recent work",
+      "page": "/",
+      "file": "home",
+      "base": "work",
+      "fields": [
+        {
+          "key": "photos",
+          "label": "Photos",
+          "type": "list",
+          "display": "gallery",
+          "addVia": "image",
+          "addLabel": "Add photos",
+          "itemNoun": "Photo",
+          "itemLabel": "{title}",
+          "newItem": {
+            "image": "",
+            "title": "",
+            "detail": "",
+            "label": "",
+            "alt": ""
+          },
+          "item": [
+            {
+              "key": "image",
+              "label": "Photo",
+              "type": "image"
+            },
+            {
+              "key": "title",
+              "label": "Caption",
+              "type": "text",
+              "placeholder": "e.g. Driveway & walkway"
+            },
+            {
+              "key": "detail",
+              "label": "Second line",
+              "type": "text",
+              "placeholder": "e.g. Forest Acres"
+            },
+            {
+              "key": "label",
+              "label": "Badge",
+              "type": "select",
+              "options": [
+                {
+                  "value": "",
+                  "label": "None"
+                },
+                {
+                  "value": "Before",
+                  "label": "Before"
+                },
+                {
+                  "value": "After",
+                  "label": "After"
+                }
+              ]
+            },
+            {
+              "key": "alt",
+              "label": "Description for screen readers",
+              "type": "text",
+              "help": "Optional. What the photo shows, for people who can’t see it. The caption is used if this is empty."
+            }
+          ]
+        },
+        {
+          "key": "navLabel",
+          "label": "Menu label",
+          "type": "text"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "long"
+        },
+        {
+          "key": "cta",
+          "label": "Line before the call link",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "description": "Pressure washing and renovation services",
+      "page": "/",
+      "file": "home",
+      "base": "services",
+      "fields": [
+        {
+          "key": "navLabel",
+          "label": "Menu label",
+          "type": "text"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "long"
+        },
+        {
+          "key": "pressureWashing.title",
+          "label": "Pressure washing heading",
+          "type": "text"
+        },
+        {
+          "key": "pressureWashing.items",
+          "label": "Pressure washing services",
+          "type": "list",
+          "itemNoun": "Service",
+          "itemLabel": "{name}",
+          "addLabel": "Add a service",
+          "newItem": {
+            "name": "New service",
+            "icon": "droplet",
+            "blurb": "A sentence about this service."
+          },
+          "item": [
+            {
+              "key": "name",
+              "label": "Name",
+              "type": "text"
+            },
+            {
+              "key": "icon",
+              "label": "Icon",
+              "type": "select",
+              "options": [
+                {
+                  "value": "droplet",
+                  "label": "Water drop"
+                },
+                {
+                  "value": "siding",
+                  "label": "House siding"
+                },
+                {
+                  "value": "brick",
+                  "label": "Brick"
+                },
+                {
+                  "value": "driveway",
+                  "label": "Driveway"
+                },
+                {
+                  "value": "walkway",
+                  "label": "Walkway"
+                },
+                {
+                  "value": "patio",
+                  "label": "Patio umbrella"
+                },
+                {
+                  "value": "tools",
+                  "label": "Tools"
+                },
+                {
+                  "value": "camera",
+                  "label": "Camera"
+                },
+                {
+                  "value": "users",
+                  "label": "People"
+                },
+                {
+                  "value": "clock",
+                  "label": "Clock"
+                },
+                {
+                  "value": "map-pin",
+                  "label": "Map pin"
+                },
+                {
+                  "value": "check",
+                  "label": "Check mark"
+                }
+              ]
+            },
+            {
+              "key": "blurb",
+              "label": "Description",
+              "type": "long"
+            }
+          ]
+        },
+        {
+          "key": "renovation.title",
+          "label": "Renovation heading",
+          "type": "text"
+        },
+        {
+          "key": "renovation.ask",
+          "label": "Renovation highlight line",
+          "type": "text"
+        },
+        {
+          "key": "renovation.body",
+          "label": "Renovation text",
+          "type": "long"
+        },
+        {
+          "key": "renovation.items",
+          "label": "Renovation services",
+          "type": "list",
+          "of": "text",
+          "itemNoun": "Renovation service",
+          "addLabel": "Add a renovation service",
+          "newItem": "New renovation service",
+          "help": "Optional list, e.g. Decks, Painting, Drywall."
+        },
+        {
+          "key": "renovation.button",
+          "label": "Renovation button",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "reviews",
+      "label": "Reviews",
+      "description": "What customers say",
+      "page": "/",
+      "file": "home",
+      "base": "reviews",
+      "fields": [
+        {
+          "key": "items",
+          "label": "Reviews",
+          "type": "list",
+          "itemNoun": "Review",
+          "itemLabel": "{name}",
+          "addLabel": "Add a review",
+          "newItem": {
+            "quote": "What the customer said.",
+            "name": "Customer name",
+            "detail": "",
+            "sample": false
+          },
+          "item": [
+            {
+              "key": "quote",
+              "label": "What they said",
+              "type": "long"
+            },
+            {
+              "key": "name",
+              "label": "Name",
+              "type": "text",
+              "help": "How they’d like to be credited, e.g. Sarah K."
+            },
+            {
+              "key": "detail",
+              "label": "Line under the name",
+              "type": "text",
+              "placeholder": "e.g. Forest Acres · Driveway & patio"
+            },
+            {
+              "key": "sample",
+              "label": "Sample review (shows a SAMPLE tag)",
+              "type": "toggle",
+              "help": "Turn off, or delete the review, once you have real ones."
+            }
+          ]
+        },
+        {
+          "key": "navLabel",
+          "label": "Menu label",
+          "type": "text"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "long"
+        },
+        {
+          "key": "googleLinkText",
+          "label": "Google reviews link text",
+          "type": "text",
+          "help": "Only shown when a Google reviews page is set under Online profiles."
+        }
+      ]
+    },
+    {
+      "id": "call",
+      "label": "Call section",
+      "description": "Call, text and save-contact buttons",
+      "page": "/",
+      "file": "home",
+      "base": "call",
+      "fields": [
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "long"
+        },
+        {
+          "key": "callButton",
+          "label": "Call button",
+          "type": "text"
+        },
+        {
+          "key": "textButton",
+          "label": "Text button",
+          "type": "text"
+        },
+        {
+          "key": "saveButton",
+          "label": "Save-contact button",
+          "type": "text"
+        },
+        {
+          "key": "areaLabel",
+          "label": "Service area label",
+          "type": "text"
+        },
+        {
+          "key": "hoursLabel",
+          "label": "Hours label",
+          "type": "text"
+        },
+        {
+          "key": "emailLabel",
+          "label": "Email label",
+          "type": "text"
+        },
+        {
+          "key": "textMessage",
+          "label": "Text message the Text button starts",
+          "type": "long",
+          "help": "{owner} and {name} are filled in automatically."
+        }
+      ]
+    },
+    {
+      "id": "share",
+      "label": "Share section",
+      "description": "“Know someone who needs this?”",
+      "page": "/",
+      "file": "home",
+      "base": "share",
+      "fields": [
+        {
+          "key": "navLabel",
+          "label": "Menu label",
+          "type": "text"
+        },
+        {
+          "key": "eyebrow",
+          "label": "Small heading",
+          "type": "text"
+        },
+        {
+          "key": "title",
+          "label": "Heading",
+          "type": "text"
+        },
+        {
+          "key": "lede",
+          "label": "Intro",
+          "type": "long"
+        },
+        {
+          "key": "shareButton",
+          "label": "Share button",
+          "type": "text"
+        },
+        {
+          "key": "textButton",
+          "label": "Text-a-friend button",
+          "type": "text"
+        },
+        {
+          "key": "copyButton",
+          "label": "Copy-link button",
+          "type": "text"
+        },
+        {
+          "key": "previewLabel",
+          "label": "Label above the message",
+          "type": "text"
+        },
+        {
+          "key": "message",
+          "label": "Message friends receive",
+          "type": "long",
+          "help": "{owner}, {name}, {phone} and {url} (the website address) are filled in automatically."
+        },
+        {
+          "key": "qrTitle",
+          "label": "QR code heading",
+          "type": "text"
+        },
+        {
+          "key": "qrText",
+          "label": "QR code text",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "headerFooter",
+      "label": "Header & footer",
+      "description": "Tagline under the name, footer line",
+      "file": "home",
+      "fields": [
+        {
+          "key": "header.tagline",
+          "label": "Tagline under the business name",
+          "type": "text"
+        },
+        {
+          "key": "footer.tagline",
+          "label": "Footer tagline",
+          "type": "text"
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "label": "Search & link previews",
+      "description": "Title and description Google and texts show",
+      "file": "home",
+      "base": "seo",
+      "fields": [
+        {
+          "key": "title",
+          "label": "Page title (browser tab and Google)",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Description for Google",
+          "type": "long"
+        },
+        {
+          "key": "shareTitle",
+          "label": "Title when the link is texted or posted",
+          "type": "text"
+        },
+        {
+          "key": "shareDescription",
+          "label": "Description when the link is texted or posted",
+          "type": "long"
+        }
+      ],
+      "help": "{name}, {owner}, {phone}, {city}, {state}, {area} (service area) and {email} are filled in from Business info."
+    },
+    {
+      "id": "colors",
+      "label": "Colors",
+      "description": "The logo’s sunset colors used across the site",
+      "file": "theme",
+      "base": "colors",
+      "fields": [
+        {
+          "key": "sky",
+          "label": "Sky blue",
+          "type": "color"
+        },
+        {
+          "key": "azure",
+          "label": "Azure",
+          "type": "color"
+        },
+        {
+          "key": "blue",
+          "label": "Blue",
+          "type": "color"
+        },
+        {
+          "key": "violet",
+          "label": "Violet",
+          "type": "color"
+        },
+        {
+          "key": "pink",
+          "label": "Pink",
+          "type": "color"
+        },
+        {
+          "key": "orange",
+          "label": "Orange",
+          "type": "color"
+        },
+        {
+          "key": "gold",
+          "label": "Gold",
+          "type": "color"
+        }
+      ]
+    }
+  ]
+}

@@ -3,7 +3,11 @@
 // and a QR code for showing the site to someone in person.
 import QRCode from 'qrcode';
 import Icon from './Icon.astro';
+import { home } from '../lib/content';
+import { edit, editSection } from '../lib/edit';
 import { absoluteUrl, shareMessage, smsHref } from '../lib/site';
+
+const { share } = home;
 
 const siteUrl = absoluteUrl(Astro.site);
 const message = shareMessage(siteUrl);
@@ -16,15 +20,12 @@ const qrSvg = await QRCode.toString(siteUrl, {
 const displayUrl = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 ---
 
-<section class="section share" id="share" aria-labelledby="share-title">
+<section class="section share" id="share" aria-labelledby="share-title" {...editSection('home:share')}>
   <div class="container share-grid">
     <div class="share-copy">
-      <p class="eyebrow">Pass it on</p>
-      <h2 id="share-title">Know someone who needs this?</h2>
-      <p class="lede">
-        We grow by word of mouth. If we’ve done good work for you, the best thank-you is sending a friend our way.
-        It only takes a tap.
-      </p>
+      <p class="eyebrow" {...edit('home:share.eyebrow')}>{share.eyebrow}</p>
+      <h2 id="share-title" {...edit('home:share.title')}>{share.title}</h2>
+      <p class="lede" {...edit('home:share.lede')}>{share.lede}</p>
 
       <div class="share-actions">
         <button
@@ -37,20 +38,20 @@ const displayUrl = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
           hidden
         >
           <Icon name="share" />
-          Share this website
+          <span {...edit('home:share.shareButton')}>{share.shareButton}</span>
         </button>
         <a class="btn btn-sky btn-lg" href={smsHref(message)}>
           <Icon name="message" />
-          Text it to a friend
+          <span {...edit('home:share.textButton')}>{share.textButton}</span>
         </a>
         <button class="btn btn-ghost btn-lg" type="button" data-copy={siteUrl} hidden>
           <Icon name="link" />
-          <span data-copy-label>Copy link</span>
+          <span data-copy-label {...edit('home:share.copyButton')}>{share.copyButton}</span>
         </button>
       </div>
 
-      <p class="share-preview">
-        <span class="fact-label">The text reads</span>
+      <p class="share-preview" {...edit('home:share.message', 'panel')}>
+        <span class="fact-label">{share.previewLabel}</span>
         “{message}”
       </p>
     </div>
@@ -58,8 +59,8 @@ const displayUrl = siteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
     <figure class="qr-card">
       <div class="qr" set:html={qrSvg} />
       <figcaption>
-        <strong>Showing someone in person?</strong>
-        Have them point their phone camera here.
+        <strong {...edit('home:share.qrTitle')}>{share.qrTitle}</strong>
+        <span {...edit('home:share.qrText')}>{share.qrText}</span>
         <span class="qr-url">{displayUrl}</span>
       </figcaption>
     </figure>

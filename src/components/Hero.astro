@@ -3,37 +3,38 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-on-black.jpg';
 import Icon from './Icon.astro';
 import { business } from '../data/business';
+import { home } from '../lib/content';
+import { edit, editSection } from '../lib/edit';
 import { telHref } from '../lib/site';
+
+const { hero } = home;
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" {...editSection('home:hero')}>
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="hero-copy">
       <p class="hero-pill">
         <Icon name="users" size="1.1rem" />
-        Sent here by a friend? You’re in the right place.
+        <span {...edit('home:hero.pill')}>{hero.pill}</span>
       </p>
 
       <h1 id="hero-title">
-        Pressure washing &amp; home renovation
-        <span class="brush"><span>in {business.city}, {business.state}</span></span>
+        <span {...edit('home:hero.title')}>{hero.title}</span>
+        <span class="brush"><span {...edit('home:hero.highlight')}>{hero.highlight}</span></span>
       </h1>
 
-      <p class="lede hero-lede">
-        Vinyl siding, brick, driveways, walkways and patios, washed clean. Renovation work too.
-        Call {business.owner} and talk it through.
-      </p>
+      <p class="lede hero-lede" {...edit('home:hero.lede')}>{hero.lede}</p>
 
       <div class="hero-actions">
-        <a class="btn btn-call btn-lg" href={telHref} data-hero-call>
+        <a class="btn btn-call btn-lg" href={telHref} data-hero-call {...edit('business:phone', 'panel')}>
           <Icon name="phone" />
           Call {business.phone.display}
         </a>
-        <a class="btn btn-ghost btn-lg" href="#work">See recent work</a>
+        <a class="btn btn-ghost btn-lg" href="#work" {...edit('home:hero.secondaryButton')}>{hero.secondaryButton}</a>
       </div>
 
-      <p class="hero-note">Your call goes straight to {business.owner}.</p>
+      <p class="hero-note" {...edit('home:hero.note')}>{hero.note}</p>
     </div>
 
     <div class="hero-art">

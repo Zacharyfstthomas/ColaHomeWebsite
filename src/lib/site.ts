@@ -1,4 +1,5 @@
 import { business } from '../data/business';
+import { fill, home } from './content';
 
 /** Site base path without a trailing slash: '/ColaHomeWebsite' or ''. */
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -22,16 +23,13 @@ export function smsHref(body?: string, to = ''): string {
   return body ? `sms:${to}?&body=${encodeURIComponent(body)}` : `sms:${to}`;
 }
 
-/** What gets sent when someone passes the site along to a friend. */
+/** What gets sent when someone passes the site along to a friend (share.message in home.json). */
 export function shareMessage(url: string): string {
-  return `You should call ${business.owner} at ${business.name} for pressure washing or renovation work: ${business.phone.display}. Here's the website: ${url}`;
+  return fill(home.share.message, { url });
 }
 
-/** Pre-filled text to the business, so a lead from the website is easy to spot. */
-export const textOwnerHref = smsHref(
-  `Hi ${business.owner}, I found ${business.name} through your website. I'm interested in: `,
-  business.phone.e164,
-);
+/** Pre-filled text to the business, so a lead from the website is easy to spot (call.textMessage). */
+export const textOwnerHref = smsHref(fill(home.call.textMessage), business.phone.e164);
 
 /** "Sarah K." → "SK" for the review avatars. */
 export const initials = (name: string) =>

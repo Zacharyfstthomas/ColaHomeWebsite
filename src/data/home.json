@@ -1,0 +1,165 @@
+{
+  "sections": [
+    {
+      "id": "hero",
+      "visible": true
+    },
+    {
+      "id": "band",
+      "visible": true
+    },
+    {
+      "id": "work",
+      "visible": true
+    },
+    {
+      "id": "services",
+      "visible": true
+    },
+    {
+      "id": "reviews",
+      "visible": true
+    },
+    {
+      "id": "call",
+      "visible": true
+    },
+    {
+      "id": "share",
+      "visible": true
+    }
+  ],
+  "seo": {
+    "title": "{name} · Pressure Washing & Home Renovation in {city}, {state}",
+    "description": "Pressure washing and home renovation in {area}. Vinyl siding, brick, driveways, walkways and patios. Call {owner} at {phone}.",
+    "shareTitle": "{name} · {city}, {state}",
+    "shareDescription": "Pressure washing & home renovation. Call {owner}: {phone}"
+  },
+  "header": {
+    "tagline": "Pressure washing · Renovation"
+  },
+  "hero": {
+    "pill": "Sent here by a friend? You’re in the right place.",
+    "title": "Pressure washing & home renovation",
+    "highlight": "in Columbia, SC",
+    "lede": "Vinyl siding, brick, driveways, walkways and patios, washed clean. Renovation work too. Call Matthew and talk it through.",
+    "secondaryButton": "See recent work",
+    "note": "Your call goes straight to Matthew."
+  },
+  "band": {
+    "items": [
+      "Vinyl siding",
+      "Brick",
+      "Driveways",
+      "Walkways",
+      "Patios",
+      "Renovations"
+    ]
+  },
+  "work": {
+    "navLabel": "Our work",
+    "eyebrow": "Recent work",
+    "title": "See the difference",
+    "lede": "Before-and-afters from jobs around Columbia. The slideshow plays on its own. Swipe or use the arrows to look around.",
+    "cta": "Like what you see?",
+    "photos": []
+  },
+  "services": {
+    "navLabel": "Services",
+    "eyebrow": "Services",
+    "title": "What we can do for your home",
+    "lede": "From a quick driveway wash to the whole outside of the house, plus renovation work. Not sure if it’s something we do? Just call and ask.",
+    "pressureWashing": {
+      "title": "Pressure washing",
+      "items": [
+        {
+          "name": "Exterior vinyl siding detail",
+          "icon": "siding",
+          "blurb": "Mildew, green streaks and built-up dirt washed off your siding."
+        },
+        {
+          "name": "Exterior brick washing",
+          "icon": "brick",
+          "blurb": "Dirt, algae and grime lifted out of exterior brick."
+        },
+        {
+          "name": "Driveways",
+          "icon": "driveway",
+          "blurb": "Concrete taken from gray and grimy back to clean."
+        },
+        {
+          "name": "Walkways",
+          "icon": "walkway",
+          "blurb": "Clean paths and steps from the curb to your front door."
+        },
+        {
+          "name": "Patios",
+          "icon": "patio",
+          "blurb": "Your outdoor space, ready for company again."
+        }
+      ]
+    },
+    "renovation": {
+      "title": "Home renovation",
+      "ask": "Ask us about our other renovation services too!",
+      "body": "Pressure washing is only part of what we do. If there’s a project on your list, call Matthew and talk it through. We’ll tell you straight whether it’s a job we can take on.",
+      "items": [],
+      "button": "Call about a project"
+    }
+  },
+  "reviews": {
+    "navLabel": "Reviews",
+    "eyebrow": "Reviews",
+    "title": "What neighbors are saying",
+    "lede": "Most of our work comes from word of mouth: happy customers telling the people they know.",
+    "googleLinkText": "Read more reviews on Google",
+    "items": [
+      {
+        "quote": "Replace this with a real quote from a customer. One or two sentences about the job and how it turned out reads best.",
+        "name": "Customer name",
+        "detail": "Neighborhood · Driveway & walkway",
+        "sample": true
+      },
+      {
+        "quote": "Ask happy customers if you can quote them here. Specific beats general: “the green was gone off our siding by lunch” says more than “great job.”",
+        "name": "Customer name",
+        "detail": "Neighborhood · Vinyl siding",
+        "sample": true
+      },
+      {
+        "quote": "First name and last initial is plenty. Naming the neighborhood helps people nearby trust it. That’s how word of mouth works online.",
+        "name": "Customer name",
+        "detail": "Neighborhood · Brick washing",
+        "sample": true
+      }
+    ]
+  },
+  "call": {
+    "eyebrow": "Get a quote",
+    "title": "Talk to Matthew",
+    "lede": "Tell us what needs cleaning or fixing and where you are. We’ll take it from there.",
+    "callButton": "Call now",
+    "textButton": "Send a text",
+    "saveButton": "Save contact",
+    "areaLabel": "Service area",
+    "hoursLabel": "Hours",
+    "emailLabel": "Prefer email?",
+    "textMessage": "Hi {owner}, I found {name} through your website. I'm interested in: "
+  },
+  "share": {
+    "navLabel": "Share",
+    "eyebrow": "Pass it on",
+    "title": "Know someone who needs this?",
+    "lede": "We grow by word of mouth. If we’ve done good work for you, the best thank-you is sending a friend our way. It only takes a tap.",
+    "shareButton": "Share this website",
+    "textButton": "Text it to a friend",
+    "copyButton": "Copy link",
+    "previewLabel": "The text reads",
+    "message": "You should call {owner} at {name} for pressure washing or renovation work: {phone}. Here's the website: {url}",
+    "qrTitle": "Showing someone in person?",
+    "qrText": "Have them point their phone camera here."
+  },
+  "footer": {
+    "tagline": "Pressure washing & home renovation"
+  }
+}

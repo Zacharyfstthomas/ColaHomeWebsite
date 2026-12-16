@@ -13,7 +13,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CallBar from '../components/CallBar.astro';
 import { business } from '../data/business';
-import { pressureWashing } from '../data/services';
+import { fill, home, themeStyle } from '../lib/content';
 import { absoluteUrl, href } from '../lib/site';
 
 interface Props {
@@ -26,8 +26,8 @@ interface Props {
 }
 
 const {
-  title = `${business.name} · Pressure Washing & Home Renovation in ${business.city}, ${business.state}`,
-  description = `Pressure washing and home renovation in ${business.serviceArea}. Vinyl siding, brick, driveways, walkways and patios. Call ${business.owner} at ${business.phone.display}.`,
+  title = fill(home.seo.title),
+  description = fill(home.seo.description),
   showNav = false,
   noindex = false,
 } = Astro.props;
@@ -54,7 +54,7 @@ const jsonLd = {
     addressRegion: business.state,
     addressCountry: 'US',
   },
-  makesOffer: pressureWashing.map((s) => ({
+  makesOffer: home.services.pressureWashing.items.map((s) => ({
     '@type': 'Offer',
     itemOffered: { '@type': 'Service', name: `Pressure washing: ${s.name}` },
   })),
@@ -62,7 +62,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style={themeStyle}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -77,11 +77,8 @@ const jsonLd = {
     <!-- Link preview when the site is texted, posted or emailed -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
-    <meta property="og:title" content={`${business.name} · ${business.city}, ${business.state}`} />
-    <meta
-      property="og:description"
-      content={`Pressure washing & home renovation. Call ${business.owner}: ${business.phone.display}`}
-    />
+    <meta property="og:title" content={fill(home.seo.shareTitle)} />
+    <meta property="og:description" content={fill(home.seo.shareDescription)} />
     <meta property="og:url" content={homeUrl} />
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />

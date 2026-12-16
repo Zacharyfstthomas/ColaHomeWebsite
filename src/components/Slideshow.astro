@@ -10,8 +10,9 @@
 //   blurred copy of itself.
 import { Image, getImage } from 'astro:assets';
 import Icon from './Icon.astro';
+import { home } from '../lib/content';
+import { edit, editImage, editItem, editList } from '../lib/edit';
 import { getSlides } from '../lib/jobs';
-import { pressureWashing } from '../data/services';
 
 interface Props {
   /** Milliseconds each slide stays up. */
@@ -26,7 +27,7 @@ const backdrops = await Promise.all(
 );
 
 // No photos yet: one "coming soon" card per service so the layout is visible.
-const placeholders = pressureWashing.map((s) => ({ title: s.name, icon: s.icon }));
+const placeholders = home.services.pressureWashing.items.map((s) => ({ title: s.name, icon: s.icon }));
 const count = slides.length || placeholders.length;
 const useDots = count <= 12;
 ---
@@ -39,13 +40,20 @@ const useDots = count <= 12;
   role="region"
   aria-roledescription="carousel"
   aria-label="Photos of recent jobs"
+  {...editList('home:work.photos')}
 >
   <div class="frame">
     <ul class="track" data-track aria-live="off">
       {
         slides.length > 0
           ? slides.map((s, i) => (
-              <li class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
+              <li
+                class="slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}`}
+                {...editItem(`home:work.photos.${i}`)}
+              >
                 <img class="backdrop" src={backdrops[i]!.src} alt="" aria-hidden="true" decoding="async" />
                 <Image
                   class="photo"
@@ -57,18 +65,30 @@ const useDots = count <= 12;
                   quality={78}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   decoding="async"
+                  {...editImage(`home:work.photos.${i}.image`)}
                 />
-                {s.label && <span class:list={['badge', s.label === 'After' ? 'is-after' : 'is-before']}>{s.label}</span>}
+                {s.label && (
+                  <span
+                    class:list={['badge', s.label === 'After' ? 'is-after' : 'is-before']}
+                    {...edit(`home:work.photos.${i}.label`, 'panel')}
+                  >{s.label}</span>
+                )}
                 {(s.title || s.detail) && (
                   <p class="caption">
-                    {s.title && <strong>{s.title}</strong>}
-                    {s.detail && <span>{s.detail}</span>}
+                    {s.title && <strong {...edit(`home:work.photos.${i}.title`)}>{s.title}</strong>}
+                    {s.detail && <span {...edit(`home:work.photos.${i}.detail`)}>{s.detail}</span>}
                   </p>
                 )}
               </li>
             ))
           : placeholders.map((p, i) => (
-              <li class="slide placeholder" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${count}`}>
+              <li
+                class="slide placeholder"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1} of ${count}`}
+                {...edit('home:work.photos', 'panel')}
+              >
                 <div class="placeholder-art" aria-hidden="true">
                   <Icon name={p.icon} size="6rem" strokeWidth={1.3} />
                 </div>

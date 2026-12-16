@@ -3,7 +3,8 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-on-black.jpg';
 import Icon from './Icon.astro';
 import { business } from '../data/business';
-import { testimonials } from '../data/testimonials';
+import { home } from '../lib/content';
+import { edit } from '../lib/edit';
 import { href, telHref } from '../lib/site';
 
 interface Props {
@@ -12,12 +13,16 @@ interface Props {
 
 const { showNav = false } = Astro.props;
 
-const nav = [
-  { label: 'Our work', href: '#work' },
-  { label: 'Services', href: '#services' },
-  ...(testimonials.length ? [{ label: 'Reviews', href: '#reviews' }] : []),
-  { label: 'Share', href: '#share' },
-];
+// Section links, in page order. Hidden sections (and Reviews with no reviews) drop out.
+const navLabels: Record<string, string | undefined> = {
+  work: home.work.navLabel,
+  services: home.services.navLabel,
+  reviews: home.reviews.items.length ? home.reviews.navLabel : undefined,
+  share: home.share.navLabel,
+};
+const nav = home.sections
+  .filter((section) => section.visible && navLabels[section.id])
+  .map((section) => ({ label: navLabels[section.id]!, href: `#${section.id}`, ref: `home:${section.id}.navLabel` }));
 ---
 
 <header class="site-header" id="top">
@@ -25,8 +30,8 @@ const nav = [
     <a class="brand" href={href()} aria-label={`${business.name}, home`}>
       <Image src={logo} alt="" width={48} height={48} densities={[1, 2]} loading="eager" />
       <span class="brand-text">
-        <span class="brand-name">{business.name}</span>
-        <span class="brand-sub">Pressure washing · Renovation</span>
+        <span class="brand-name" {...edit('business:name')}>{business.name}</span>
+        <span class="brand-sub" {...edit('home:header.tagline')}>{home.header.tagline}</span>
       </span>
     </a>
 
@@ -36,7 +41,9 @@ const nav = [
           <ul>
             {nav.map((item) => (
               <li>
-                <a href={item.href}>{item.label}</a>
+                <a href={item.href} {...edit(item.ref)}>
+                  {item.label}
+                </a>
               </li>
             ))}
           </ul>
@@ -46,7 +53,7 @@ const nav = [
 
     <a class="btn btn-call header-call" href={telHref}>
       <Icon name="phone" />
-      <span class="header-call-long">{business.phone.display}</span>
+      <span class="header-call-long" {...edit('business:phone')}>{business.phone.display}</span>
       <span class="header-call-short">Call</span>
     </a>
   </div>

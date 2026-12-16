@@ -3,13 +3,14 @@
 // It slides in once the hero's call button has scrolled out of view.
 import Icon from './Icon.astro';
 import { business } from '../data/business';
+import { edit } from '../lib/edit';
 import { absoluteUrl, href, shareMessage, telHref } from '../lib/site';
 
 const siteUrl = absoluteUrl(Astro.site);
 ---
 
 <div class="callbar" data-callbar>
-  <a class="btn btn-call callbar-call" href={telHref}>
+  <a class="btn btn-call callbar-call" href={telHref} {...edit('business:phone', 'panel')}>
     <Icon name="phone" />
     <span>Call <span class="callbar-owner">{business.owner} · </span>{business.phone.display}</span>
   </a>

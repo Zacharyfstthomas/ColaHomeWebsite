@@ -7,14 +7,25 @@ import Services from '../components/Services.astro';
 import Reviews from '../components/Reviews.astro';
 import CallSection from '../components/CallSection.astro';
 import ShareSection from '../components/ShareSection.astro';
+import { home } from '../lib/content';
+
+// The page's sections, in the order (and with the visibility) set in
+// src/data/home.json → "sections". Site Studio's Layout tab edits that list.
+const blocks = {
+  hero: Hero,
+  band: ServiceBand,
+  work: Work,
+  services: Services,
+  reviews: Reviews,
+  call: CallSection,
+  share: ShareSection,
+};
+
+const sections = home.sections
+  .filter((section) => section.visible && section.id in blocks)
+  .map((section) => blocks[section.id as keyof typeof blocks]);
 ---
 
 <BaseLayout showNav>
-  <Hero />
-  <ServiceBand />
-  <Work />
-  <Services />
-  <Reviews />
-  <CallSection />
-  <ShareSection />
+  {sections.map((Block) => <Block />)}
 </BaseLayout>

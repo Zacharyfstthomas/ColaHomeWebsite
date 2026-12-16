@@ -1,19 +1,19 @@
 ---
 import Icon from './Icon.astro';
-import { business } from '../data/business';
-import { pressureWashing, renovationServices } from '../data/services';
+import { home } from '../lib/content';
+import { edit, editItem, editList, editSection } from '../lib/edit';
 import { telHref } from '../lib/site';
+
+const { services } = home;
+const { pressureWashing, renovation } = services;
 ---
 
-<section class="section services" id="services" aria-labelledby="services-title">
+<section class="section services" id="services" aria-labelledby="services-title" {...editSection('home:services')}>
   <div class="container">
     <header class="section-head">
-      <p class="eyebrow">Services</p>
-      <h2 id="services-title">What we can do for your home</h2>
-      <p class="lede">
-        From a quick driveway wash to the whole outside of the house, plus renovation work. Not sure if it’s
-        something we do? Just call and ask.
-      </p>
+      <p class="eyebrow" {...edit('home:services.eyebrow')}>{services.eyebrow}</p>
+      <h2 id="services-title" {...edit('home:services.title')}>{services.title}</h2>
+      <p class="lede" {...edit('home:services.lede')}>{services.lede}</p>
     </header>
 
     <div class="services-grid">
@@ -21,18 +21,18 @@ import { telHref } from '../lib/site';
       <article class="pw-card" aria-labelledby="pw-title">
         <header class="pw-band">
           <Icon name="droplet" size="1.6rem" />
-          <h3 id="pw-title">Pressure washing</h3>
+          <h3 id="pw-title" {...edit('home:services.pressureWashing.title')}>{pressureWashing.title}</h3>
         </header>
-        <ul class="pw-list">
+        <ul class="pw-list" {...editList('home:services.pressureWashing.items')}>
           {
-            pressureWashing.map((s) => (
-              <li>
-                <span class="pw-icon">
+            pressureWashing.items.map((s, i) => (
+              <li {...editItem(`home:services.pressureWashing.items.${i}`)}>
+                <span class="pw-icon" {...edit(`home:services.pressureWashing.items.${i}.icon`, 'panel')}>
                   <Icon name={s.icon} size="1.6rem" strokeWidth={1.8} />
                 </span>
                 <div>
-                  <h4>{s.name}</h4>
-                  <p>{s.blurb}</p>
+                  <h4 {...edit(`home:services.pressureWashing.items.${i}.name`)}>{s.name}</h4>
+                  <p {...edit(`home:services.pressureWashing.items.${i}.blurb`)}>{s.blurb}</p>
                 </div>
               </li>
             ))
@@ -42,18 +42,15 @@ import { telHref } from '../lib/site';
 
       <article class="reno-card" aria-labelledby="reno-title">
         <span class="reno-icon"><Icon name="tools" size="1.7rem" /></span>
-        <h3 id="reno-title">Home renovation</h3>
-        <p class="reno-ask">Ask us about our other renovation services too!</p>
-        <p class="reno-body">
-          Pressure washing is only part of what we do. If there’s a project on your list,
-          call {business.owner} and talk it through. We’ll tell you straight whether it’s a job we can take on.
-        </p>
+        <h3 id="reno-title" {...edit('home:services.renovation.title')}>{renovation.title}</h3>
+        <p class="reno-ask" {...edit('home:services.renovation.ask')}>{renovation.ask}</p>
+        <p class="reno-body" {...edit('home:services.renovation.body')}>{renovation.body}</p>
         {
-          renovationServices.length > 0 && (
-            <ul class="reno-list">
-              {renovationServices.map((s) => (
-                <li>
-                  <Icon name="check" size="1.1rem" /> {s}
+          renovation.items.length > 0 && (
+            <ul class="reno-list" {...editList('home:services.renovation.items')}>
+              {renovation.items.map((s, i) => (
+                <li {...editItem(`home:services.renovation.items.${i}`)}>
+                  <Icon name="check" size="1.1rem" /> <span {...edit(`home:services.renovation.items.${i}`)}>{s}</span>
                 </li>
               ))}
             </ul>
@@ -61,7 +58,7 @@ import { telHref } from '../lib/site';
         }
         <a class="btn btn-call reno-cta" href={telHref}>
           <Icon name="phone" />
-          Call about a project
+          <span {...edit('home:services.renovation.button')}>{renovation.button}</span>
         </a>
       </article>
     </div>

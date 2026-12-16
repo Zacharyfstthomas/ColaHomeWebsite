@@ -24,10 +24,9 @@ const at = (...p) => path.join(root, ...p);
 
 // Pull the phone number + area straight from the site's business info so the
 // preview image can't drift out of sync with the site.
-const businessSrc = readFileSync(at('src/data/business.ts'), 'utf8');
-const pick = (re, fallback) => (businessSrc.match(re) || [])[1] || fallback;
-const PHONE = pick(/display:\s*'([^']+)'/, '(803) 822-9843');
-const AREA = pick(/serviceArea:\s*'([^']+)'/, 'Columbia, SC');
+const business = JSON.parse(readFileSync(at('src/data/business.json'), 'utf8'));
+const PHONE = business.phone || '(803) 822-9843';
+const AREA = business.serviceArea || 'Columbia, SC';
 
 const LOGO = at('src/assets/brand/logo.png');
 const BG = '#07070b';

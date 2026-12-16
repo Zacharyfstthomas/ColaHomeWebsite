@@ -1,11 +1,14 @@
 ---
 // Blue strip echoing the pressure-washing business card.
-const items = ['Vinyl siding', 'Brick', 'Driveways', 'Walkways', 'Patios', 'Renovations'];
+import { home } from '../lib/content';
+import { edit, editItem, editList, editSection } from '../lib/edit';
+
+const items = home.band.items;
 ---
 
-<div class="band">
-  <ul class="container band-list" aria-label="Services at a glance">
-    {items.map((item) => <li>{item}</li>)}
+<div class="band" {...editSection('home:band')}>
+  <ul class="container band-list" aria-label="Services at a glance" {...editList('home:band.items')}>
+    {items.map((item, i) => <li {...editItem(`home:band.items.${i}`)} {...edit(`home:band.items.${i}`)}>{item}</li>)}
   </ul>
 </div>
 

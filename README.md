@@ -22,49 +22,60 @@ npm run build        # type-check + production build into dist/
 
 Needs Node 22.23 or newer (Astro 7).
 
-## Where to change things
+## Editing the site
+
+The easy way is **Site Studio** (`C:\Arbeit\SiteStudio`, the "Site Studio" shortcut on the Desktop).
+Open this site in it, click any words or photos on the page to change them, move or hide
+sections, then click **Publish**. It checks that the site still builds, commits only the content
+files, pushes to `main`, and tells you when the change is live.
+
+Everything Site Studio edits is plain JSON, so it can also be changed by hand:
 
 | What                         | File                                   |
 |------------------------------|----------------------------------------|
-| Phone, email, name, area, hours, Google/Facebook links | `src/data/business.ts` |
-| Pressure washing list + renovation services | `src/data/services.ts`  |
-| Reviews / testimonials       | `src/data/testimonials.ts`             |
-| Job photos                   | drop files in `src/assets/jobs/`       |
-| Photo captions / order       | `src/data/jobs.ts` (optional)          |
+| Phone, email, name, service area, hours, Google/Facebook links | `src/data/business.json` |
+| All the words on the page, services, reviews, slideshow photos, section order | `src/data/home.json` |
+| Colors                       | `src/data/theme.json`                  |
+| Job photo files              | `src/assets/jobs/` (Site Studio saves new ones in `src/assets/uploads/`) |
 | Logo                         | `src/assets/brand/logo.png`            |
-| Colors and fonts             | top of `src/styles/global.css`         |
+| What Site Studio's side panel shows | `site-studio.json`              |
 
-Commit and push to `main`; the site rebuilds and redeploys on its own.
+Text in `home.json` can use `{owner}`, `{name}`, `{phone}`, `{city}`, `{state}`, `{area}` and
+`{email}`; they're filled in from `business.json`. Commit and push to `main` and the site rebuilds
+and redeploys on its own.
+
+During `npm run dev` the page carries `data-edit` markers that Site Studio uses to find things;
+production builds leave them out.
 
 ### Adding job photos
 
-1. Put JPG, PNG or WebP photos in `src/assets/jobs/`. Full-size phone photos are fine: the build
-   resizes and compresses them. (iPhone HEIC photos need converting to JPG first.)
-2. Name them so the caption writes itself:
-   - `01-driveway-forest-acres-before.jpg` → “Driveway Forest Acres” with a **BEFORE** badge
-   - `02-driveway-forest-acres-after.jpg` → same caption with an **AFTER** badge
-   - The leading number sets the order and isn't shown.
-3. Want nicer captions? List the photo in `src/data/jobs.ts`:
-   ```ts
-   { file: '02-driveway-forest-acres-after.jpg', title: 'Driveway & walkway', detail: 'Forest Acres', label: 'After' },
-   ```
-   A typo in a listed file name **fails the build** with a message naming the file, so a broken
-   photo never goes live.
+In Site Studio, click the slideshow (or open **Job photos** in the side panel) and drop photos in.
+Full-size phone photos are fine: they're resized on upload and again at build time. (iPhone HEIC
+photos need converting to JPG first.)
 
-Until the folder has photos, the slideshow shows one “job photo coming soon” card per service.
+By hand: put the file in `src/assets/jobs/` and list it under `work.photos` in `src/data/home.json`:
+
+```json
+{ "image": "jobs/driveway-forest-acres-after.jpg", "title": "Driveway & walkway", "detail": "Forest Acres", "label": "After" }
+```
+
+`label` is `"Before"`, `"After"` or `""`. Photos show in the order listed. A typo in a file name
+**fails the build** with a message naming the file, so a broken photo never goes live.
+
+Until the list has photos, the slideshow shows one “job photo coming soon” card per service.
 
 ### Reviews
 
-Each entry in `src/data/testimonials.ts` is one card. The three placeholders are marked
-`sample: true`, which shows a dashed border and a **SAMPLE** tag. Replace the text and delete that
-line once it's a real quote (get the customer's OK first). Remove every entry to hide the section
-and its menu link.
+Each entry under `reviews.items` in `src/data/home.json` is one card (`quote`, `name`, `detail`).
+The three placeholders have `"sample": true`, which shows a dashed border and a **SAMPLE** tag.
+Replace the text and turn that off (a switch in Site Studio) once it's a real quote, with the
+customer's OK. Remove every entry to hide the section and its menu link.
 
 ### Logo and preview images
 
 `src/assets/brand/logo.png` was cut out of a photo of the business card, so it's a little soft.
-If the original logo file exists (from whoever designed it), drop it in as `logo.png`
-(transparent PNG, roughly square) and run:
+If the original logo file exists (from whoever designed it), replace it: in Site Studio under
+**Logo**, or by hand as `logo.png` (transparent PNG, roughly square) followed by:
 
 ```bash
 npm run brand-images
@@ -72,8 +83,9 @@ npm run brand-images
 
 That rebuilds the page's logo (`src/assets/brand/logo-on-black.jpg`), the browser tab icon,
 the phone home-screen icon, the contact-card photo, and `public/share.jpg`, the preview image that
-shows up when the link is texted or posted. Run it again whenever the phone number or service area
-changes, since the preview image has them baked in.
+shows up when the link is texted or posted. The preview image has the phone number and service area
+baked in, so it needs rebuilding when those change too. Site Studio does that on its own; by hand,
+run the command again.
 
 ## Deploying to GitHub Pages
 
@@ -100,15 +112,18 @@ The business email already uses this domain, so the site can live there too:
 4. In **Settings → Pages**, enter the custom domain, wait for the DNS check, then tick **Enforce HTTPS**.
 5. Run `npm run brand-images` and push. The QR code, share text and link previews pick up the new
    address on that build.
+6. Change `liveUrl` in `site-studio.json` so Site Studio links to the new address.
 
 ## Before sending the link around
 
-- [ ] Real job photos in `src/assets/jobs/`
-- [ ] Real reviews in `src/data/testimonials.ts` (and `sample: true` lines removed)
-- [ ] Confirm the service area wording in `src/data/business.ts`
-- [ ] Fill in `renovationServices` in `src/data/services.ts` (or leave it as “ask us”)
-- [ ] Hours and a Google reviews link in `src/data/business.ts`, if wanted
+- [ ] Real job photos (**Job photos**)
+- [ ] Real reviews, with **Sample** switched off (**Reviews**)
+- [ ] Confirm the service area wording (**Business info**)
+- [ ] List the renovation services (**Services**), or leave it as “ask us”
+- [ ] Hours and a Google reviews link (**Business info**), if wanted
 - [ ] Original logo file, if available (see above)
+
+Names in bold are Site Studio's side-panel sections.
 
 ## Project structure
 
@@ -117,17 +132,19 @@ The business email already uses this domain, so the site can live there too:
 ├── public/                    # copied as-is: icons, share.jpg, contact-photo.jpg
 ├── scripts/
 │   └── make-brand-images.mjs  # npm run brand-images
+├── site-studio.json           # what Site Studio shows and edits
 ├── src/
 │   ├── assets/
 │   │   ├── brand/             # logo.png (source), logo-on-black.jpg, brush.svg
-│   │   └── jobs/              # ← job photos go here
+│   │   ├── jobs/              # job photos
+│   │   └── uploads/           # photos added with Site Studio (created on first upload)
 │   ├── components/            # Hero, Slideshow, Services, Reviews, CallSection, ShareSection…
-│   ├── data/                  # business.ts, services.ts, testimonials.ts, jobs.ts
+│   ├── data/                  # business.json, home.json, theme.json (+ business.ts helper)
 │   ├── layouts/BaseLayout.astro
-│   ├── lib/                   # helpers (links, share text, slideshow photo loader)
+│   ├── lib/                   # content loading, links, share text, slideshow photos, edit markers
 │   ├── pages/                 # index, 404, cola-home-renovation.vcf
 │   ├── scripts/share.ts       # share sheet + copy link
-│   └── styles/global.css      # colors, type, buttons
+│   └── styles/global.css      # type, buttons, default colors
 ├── .github/workflows/deploy.yml
 └── astro.config.mjs
 ```
@@ -135,8 +152,8 @@ The business email already uses this domain, so the site can live there too:
 ## Design notes
 
 - **Palette:** the black business card plus the logo's sunset brush colors: sky blue `#4aa3f5`
-  (the pressure-washing card), royal blue, violet, pink, orange and gold. Defined as CSS variables
-  at the top of `global.css`.
+  (the pressure-washing card), royal blue, violet, pink, orange and gold. Set in
+  `src/data/theme.json` (the **Colors** section in Site Studio); `global.css` holds the defaults.
 - **Type:** Bebas Neue for headings (like “PRESSURE WASHING” on the card), Barlow for text. Both
   are self-hosted from `@fontsource` (no Google Fonts requests).
 - **Accessibility:** the slideshow can be paused, pauses itself for keyboard users and when off

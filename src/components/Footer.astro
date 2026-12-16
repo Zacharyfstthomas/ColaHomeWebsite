@@ -3,6 +3,8 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-on-black.jpg';
 import Icon from './Icon.astro';
 import { business } from '../data/business';
+import { home } from '../lib/content';
+import { edit } from '../lib/edit';
 import { telHref } from '../lib/site';
 
 const year = new Date().getFullYear();
@@ -17,17 +19,23 @@ const socials = [
     <div class="footer-brand">
       <Image src={logo} alt="" width={72} height={72} densities={[1, 2]} />
       <div>
-        <p class="footer-name">{business.legalName}</p>
-        <p class="footer-tag">Pressure washing &amp; home renovation<br />{business.serviceArea}</p>
+        <p class="footer-name" {...edit('business:legalName')}>{business.legalName}</p>
+        <p class="footer-tag">
+          <span {...edit('home:footer.tagline')}>{home.footer.tagline}</span><br /><span
+            {...edit('business:serviceArea')}>{business.serviceArea}</span
+          >
+        </p>
       </div>
     </div>
 
     <ul class="footer-contact">
       <li>
-        <a class="footer-phone" href={telHref}><Icon name="phone" /> {business.phone.display}</a>
+        <a class="footer-phone" href={telHref}
+          ><Icon name="phone" /> <span {...edit('business:phone')}>{business.phone.display}</span></a
+        >
       </li>
       <li>
-        <a href={`mailto:${business.email}`}><Icon name="mail" /> {business.email}</a>
+        <a href={`mailto:${business.email}`}><Icon name="mail" /> <span {...edit('business:email')}>{business.email}</span></a>
       </li>
       {
         socials.map((s) => (

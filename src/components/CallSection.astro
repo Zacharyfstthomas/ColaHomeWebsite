@@ -1,48 +1,54 @@
 ---
 import Icon from './Icon.astro';
 import { business } from '../data/business';
+import { home } from '../lib/content';
+import { edit, editSection } from '../lib/edit';
 import { href, telHref, textOwnerHref } from '../lib/site';
+
+const { call } = home;
 ---
 
-<section class="section call" id="call" aria-labelledby="call-title">
+<section class="section call" id="call" aria-labelledby="call-title" {...editSection('home:call')}>
   <div class="container">
     <div class="call-card">
-      <p class="eyebrow">Get a quote</p>
-      <h2 id="call-title">Talk to {business.owner}</h2>
+      <p class="eyebrow" {...edit('home:call.eyebrow')}>{call.eyebrow}</p>
+      <h2 id="call-title" {...edit('home:call.title')}>{call.title}</h2>
       <a class="call-number" href={telHref}>
-        <span class="grad-text">{business.phone.display}</span>
+        <span class="grad-text" {...edit('business:phone')}>{business.phone.display}</span>
       </a>
-      <p class="lede call-sub">
-        Tell us what needs cleaning or fixing and where you are. We’ll take it from there.
-      </p>
+      <p class="lede call-sub" {...edit('home:call.lede')}>{call.lede}</p>
 
       <div class="call-actions">
         <a class="btn btn-call btn-lg" href={telHref}>
           <Icon name="phone" />
-          Call now
+          <span {...edit('home:call.callButton')}>{call.callButton}</span>
         </a>
         <a class="btn btn-ghost btn-lg" href={textOwnerHref}>
           <Icon name="message" />
-          Send a text
+          <span {...edit('home:call.textButton')}>{call.textButton}</span>
         </a>
         <a class="btn btn-ghost btn-lg" href={href('cola-home-renovation.vcf')}>
           <Icon name="user-plus" />
-          Save contact
+          <span {...edit('home:call.saveButton')}>{call.saveButton}</span>
         </a>
       </div>
 
       <ul class="call-facts">
         <li>
           <Icon name="map-pin" />
-          <span><span class="fact-label">Service area</span>{business.serviceArea}</span>
+          <span
+            ><span class="fact-label" {...edit('home:call.areaLabel')}>{call.areaLabel}</span><span
+              {...edit('business:serviceArea')}>{business.serviceArea}</span
+            ></span
+          >
         </li>
         {
           business.hours && (
             <li>
               <Icon name="clock" />
               <span>
-                <span class="fact-label">Hours</span>
-                {business.hours}
+                <span class="fact-label" {...edit('home:call.hoursLabel')}>{call.hoursLabel}</span>
+                <span {...edit('business:hours')}>{business.hours}</span>
               </span>
             </li>
           )
@@ -50,8 +56,8 @@ import { href, telHref, textOwnerHref } from '../lib/site';
         <li>
           <Icon name="mail" />
           <span>
-            <span class="fact-label">Prefer email?</span>
-            <a href={`mailto:${business.email}`}>{business.email}</a>
+            <span class="fact-label" {...edit('home:call.emailLabel')}>{call.emailLabel}</span>
+            <a href={`mailto:${business.email}`} {...edit('business:email')}>{business.email}</a>
           </span>
         </li>
       </ul>

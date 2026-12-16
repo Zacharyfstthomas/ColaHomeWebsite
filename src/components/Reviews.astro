@@ -1,33 +1,36 @@
 ---
 import Icon from './Icon.astro';
 import { business } from '../data/business';
-import { testimonials } from '../data/testimonials';
+import { home } from '../lib/content';
+import { edit, editItem, editList, editSection } from '../lib/edit';
 import { initials } from '../lib/site';
+
+const { reviews } = home;
 ---
 
 {
-  testimonials.length > 0 && (
-    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+  reviews.items.length > 0 && (
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title" {...editSection('home:reviews')}>
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Reviews</p>
-          <h2 id="reviews-title">What neighbors are saying</h2>
-          <p class="lede">Most of our work comes from word of mouth: happy customers telling the people they know.</p>
+          <p class="eyebrow" {...edit('home:reviews.eyebrow')}>{reviews.eyebrow}</p>
+          <h2 id="reviews-title" {...edit('home:reviews.title')}>{reviews.title}</h2>
+          <p class="lede" {...edit('home:reviews.lede')}>{reviews.lede}</p>
         </header>
 
         <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
           <defs>
             <linearGradient id="quote-gradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#4aa3f5" />
-              <stop offset="0.5" stop-color="#e6489a" />
-              <stop offset="1" stop-color="#ff7a2e" />
+              <stop offset="0" style="stop-color: var(--sky)" />
+              <stop offset="0.5" style="stop-color: var(--pink)" />
+              <stop offset="1" style="stop-color: var(--orange)" />
             </linearGradient>
           </defs>
         </svg>
 
-        <div class="review-grid">
-          {testimonials.map((t) => (
-            <figure class:list={['review', { 'is-sample': t.sample }]}>
+        <div class="review-grid" {...editList('home:reviews.items')}>
+          {reviews.items.map((t, i) => (
+            <figure class:list={['review', { 'is-sample': t.sample }]} {...editItem(`home:reviews.items.${i}`)}>
               <div class="review-top">
                 <svg class="quote-mark" viewBox="0 0 48 36" aria-hidden="true">
                   <path
@@ -35,18 +38,20 @@ import { initials } from '../lib/site';
                     d="M0 36V22.4C0 10.9 6.6 3.5 18.6 0l2.2 4.6C14 7.2 10.7 11.2 10.3 17H20v19H0Zm27.4 0V22.4C27.4 10.9 34 3.5 46 0l2 4.6c-6.8 2.6-10 6.6-10.4 12.4H47.4v19h-20Z"
                   />
                 </svg>
-                {t.sample && <span class="sample-tag">Sample</span>}
+                {t.sample && (
+                  <span class="sample-tag" {...edit(`home:reviews.items.${i}.sample`, 'panel')}>Sample</span>
+                )}
               </div>
               <blockquote>
-                <p>{t.quote}</p>
+                <p {...edit(`home:reviews.items.${i}.quote`)}>{t.quote}</p>
               </blockquote>
               <figcaption>
                 <span class="avatar" aria-hidden="true">
                   {initials(t.name)}
                 </span>
                 <span class="who">
-                  <strong>{t.name}</strong>
-                  {t.detail && <span>{t.detail}</span>}
+                  <strong {...edit(`home:reviews.items.${i}.name`)}>{t.name}</strong>
+                  {t.detail && <span {...edit(`home:reviews.items.${i}.detail`)}>{t.detail}</span>}
                 </span>
               </figcaption>
             </figure>
@@ -56,7 +61,8 @@ import { initials } from '../lib/site';
         {business.links.googleReviews && (
           <p class="more-reviews">
             <a class="text-link" href={business.links.googleReviews} target="_blank" rel="noopener">
-              Read more reviews on Google <Icon name="arrow-right" size="1.1em" />
+              <span {...edit('home:reviews.googleLinkText')}>{reviews.googleLinkText}</span>{' '}
+              <Icon name="arrow-right" size="1.1em" />
             </a>
           </p>
         )}
