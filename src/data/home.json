@@ -41,34 +41,35 @@
   "hero": {
     "pill": "Sent here by a friend? You’re in the right place.",
     "title": "Pressure washing & home renovation",
-    "highlight": "in Columbia, SC",
+    "highlight": "Columbia, SC",
     "lede": "Vinyl siding, brick, driveways, walkways and patios, washed clean. Renovation work too. Call Matthew and talk it through.",
     "secondaryButton": "See recent work",
-    "note": "Your call goes straight to Matthew."
+    "note": ""
   },
   "band": {
     "items": [
       "Vinyl siding",
-      "Brick",
+      "Brick WASHING",
       "Driveways",
       "Walkways",
       "Patios",
-      "Renovations"
+      "PRESSURE WASHING",
+      "AND MANY MORE RENOVATION SERVICES!"
     ]
   },
   "work": {
     "navLabel": "Our work",
     "eyebrow": "Recent work",
     "title": "See the difference",
-    "lede": "Before-and-afters from jobs around Columbia. The slideshow plays on its own. Swipe or use the arrows to look around.",
-    "cta": "Like what you see?",
+    "lede": "Before-and-afters from jobs around Columbia",
+    "cta": "Like what you see? Call Matthew Woodle at",
     "photos": []
   },
   "services": {
     "navLabel": "Services",
     "eyebrow": "Services",
     "title": "What we can do for your home",
-    "lede": "From a quick driveway wash to the whole outside of the house, plus renovation work. Not sure if it’s something we do? Just call and ask.",
+    "lede": "From demolition to pressure washing, we are your one-stop solution for your home renovation needs. We work with certified technicians to ensure the job is done to the highest professional standard.",
     "pressureWashing": {
       "title": "Pressure washing",
       "items": [
@@ -102,7 +103,7 @@
     "renovation": {
       "title": "Home renovation",
       "ask": "Ask us about our other renovation services too!",
-      "body": "Pressure washing is only part of what we do. If there’s a project on your list, call Matthew and talk it through. We’ll tell you straight whether it’s a job we can take on.",
+      "body": "If there’s a project on your list, call Matthew and talk it through.",
       "items": [],
       "button": "Call about a project"
     }
@@ -110,8 +111,8 @@
   "reviews": {
     "navLabel": "Reviews",
     "eyebrow": "Reviews",
-    "title": "What neighbors are saying",
-    "lede": "Most of our work comes from word of mouth: happy customers telling the people they know.",
+    "title": "What YOUR neighbors are saying",
+    "lede": "Our biggest source of pride: happy customers telling the people they know.",
     "googleLinkText": "Read more reviews on Google",
     "items": [
       {
@@ -143,7 +144,7 @@
     "saveButton": "Save contact",
     "areaLabel": "Service area",
     "hoursLabel": "Hours",
-    "emailLabel": "Prefer email?",
+    "emailLabel": "",
     "textMessage": "Hi {owner}, I found {name} through your website. I'm interested in: "
   },
   "share": {
